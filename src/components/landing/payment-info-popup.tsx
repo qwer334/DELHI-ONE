@@ -12,13 +12,13 @@ export default function PaymentInfoPopup() {
   const [isMinimized, setIsMinimized] = useState(false);
 
   useEffect(() => {
-    const hasVisited = sessionStorage.getItem('ddlPaymentPopupVisited');
-    if (!hasVisited) {
-      setIsPopupOpen(true);
-      sessionStorage.setItem('ddlPaymentPopupVisited', 'true');
-    } else {
-        setIsMinimized(true);
-    }
+    // Always show the popup on initial load, but start it minimized if the user has interacted with it.
+    // This logic is simplified to just show it once per component mount lifecycle.
+    const timeoutId = setTimeout(() => {
+        setIsPopupOpen(true);
+    }, 500); // A small delay to let the page render first
+
+    return () => clearTimeout(timeoutId);
   }, []);
 
   const handleClose = (shouldStayMinimized = true) => {
