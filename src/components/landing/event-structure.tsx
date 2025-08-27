@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { Laptop, Mic, Trophy, Users, Star, Video, Crown, Award } from "lucide-react";
+import { Laptop, Mic, Trophy, Users, Star, Video, Crown, Award, Calendar, ChevronRight } from "lucide-react";
 
 const onlineRounds = {
   teamA: "Debate-a-Saurus",
@@ -29,16 +29,14 @@ const finalists = [
 
 export default function EventStructure() {
   const [activeTab, setActiveTab] = useState("online");
-  const [scores, setScores] = useState({ judge1: 0, judge2: 0, judge3: 0 });
+  const [podiumVisible, setPodiumVisible] = useState(false);
 
-  useState(() => {
-    if (activeTab === 'online') {
-      const timers = [
-        setTimeout(() => setScores(s => ({ ...s, judge1: 85 })), 500),
-        setTimeout(() => setScores(s => ({ ...s, judge2: 78 })), 700),
-        setTimeout(() => setScores(s => ({ ...s, judge3: 91 })), 900)
-      ];
-      return () => timers.forEach(clearTimeout);
+  useEffect(() => {
+    if (activeTab === 'semifinals') {
+      const timer = setTimeout(() => setPodiumVisible(true), 100);
+      return () => clearTimeout(timer);
+    } else {
+      setPodiumVisible(false);
     }
   }, [activeTab]);
 
@@ -51,74 +49,70 @@ export default function EventStructure() {
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="online"><Laptop className="mr-2" />Online Rounds 1 & 2</TabsTrigger>
-          <TabsTrigger value="semifinals"><Mic className="mr-2" />Semi-Finals</TabsTrigger>
-          <TabsTrigger value="finals"><Trophy className="mr-2" />Grand Finale</TabsTrigger>
+          <TabsTrigger value="online"><Laptop className="mr-2 h-4 w-4" />Online Rounds</TabsTrigger>
+          <TabsTrigger value="semifinals"><Mic className="mr-2 h-4 w-4" />Semi-Finals</TabsTrigger>
+          <TabsTrigger value="finals"><Trophy className="mr-2 h-4 w-4" />Grand Finale</TabsTrigger>
         </TabsList>
         
         <TooltipProvider>
           <TabsContent value="online">
-            <Card className="mt-6">
+            <Card className="mt-6 overflow-hidden">
               <CardContent className="p-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
                   <div className="md:col-span-2">
-                    <div className="bg-muted aspect-video rounded-lg p-4 flex flex-col items-center justify-center relative border">
-                      {/* Laptop Screen */}
+                    <div className="relative aspect-video rounded-lg p-4 flex flex-col items-center justify-center bg-muted border">
                       <div className="w-full h-full bg-background rounded-md p-4 flex items-center justify-around">
-                        <Tooltip>
-                          <TooltipTrigger>
-                            <div className="flex flex-col items-center space-y-2">
-                              <Avatar className="h-20 w-20 border-4 border-primary/50">
+                         <Tooltip>
+                          <TooltipTrigger asChild>
+                            <div className="flex flex-col items-center space-y-2 text-center">
+                              <Avatar className="h-16 w-16 md:h-20 md:w-20 border-4 border-primary/50 transition-transform hover:scale-110">
                                 <AvatarImage src="https://picsum.photos/seed/teamA/100" data-ai-hint="person avatar" />
                                 <AvatarFallback>A</AvatarFallback>
                               </Avatar>
-                              <span className="font-bold">{onlineRounds.teamA}</span>
+                              <span className="font-bold text-sm md:text-base">{onlineRounds.teamA}</span>
                             </div>
-                          </TooltipTrigger>
-                          <TooltipContent>
-                            <p>Topic: {onlineRounds.topic}</p>
-                            <p>Rules: {onlineRounds.rules}</p>
-                          </TooltipContent>
-                        </Tooltip>
+                           </TooltipTrigger>
+                           <TooltipContent>
+                             <p><strong>Topic:</strong> {onlineRounds.topic}</p>
+                             <p><strong>Rules:</strong> {onlineRounds.rules}</p>
+                           </TooltipContent>
+                         </Tooltip>
                         
-                        <span className="text-2xl font-bold text-primary">VS</span>
+                        <span className="text-2xl font-bold text-primary mx-4">VS</span>
 
                         <Tooltip>
-                          <TooltipTrigger>
-                            <div className="flex flex-col items-center space-y-2">
-                              <Avatar className="h-20 w-20 border-4 border-primary/50">
+                           <TooltipTrigger asChild>
+                            <div className="flex flex-col items-center space-y-2 text-center">
+                               <Avatar className="h-16 w-16 md:h-20 md:w-20 border-4 border-primary/50 transition-transform hover:scale-110">
                                 <AvatarImage src="https://picsum.photos/seed/teamB/100" data-ai-hint="person avatar" />
                                 <AvatarFallback>B</AvatarFallback>
-                              </Avatar>
-                              <span className="font-bold">{onlineRounds.teamB}</span>
-                            </div>
-                          </TooltipTrigger>
-                          <TooltipContent>
-                             <p>Topic: {onlineRounds.topic}</p>
-                            <p>Rules: {onlineRounds.rules}</p>
-                          </TooltipContent>
-                        </Tooltip>
+                               </Avatar>
+                               <span className="font-bold text-sm md:text-base">{onlineRounds.teamB}</span>
+                             </div>
+                           </TooltipTrigger>
+                           <TooltipContent>
+                             <p><strong>Topic:</strong> {onlineRounds.topic}</p>
+                             <p><strong>Rules:</strong> {onlineRounds.rules}</p>
+                           </TooltipContent>
+                         </Tooltip>
                       </div>
-                       {/* Laptop Base */}
-                       <div className="w-[110%] h-4 bg-secondary rounded-b-md absolute -bottom-2 border-x border-b" />
+                      <div className="w-[105%] h-5 bg-secondary rounded-b-md absolute -bottom-2 border-x border-b" />
                     </div>
                   </div>
-                  <div>
-                    <h3 className="font-headline text-xl mb-4">Judges' Scores</h3>
-                    <div className="space-y-4">
-                      <div>
-                        <div className="flex justify-between mb-1 text-sm"><span>Judge 1</span><span>{scores.judge1}/100</span></div>
-                        <Progress value={scores.judge1} className="h-3 transition-all duration-500" />
-                      </div>
-                      <div>
-                        <div className="flex justify-between mb-1 text-sm"><span>Judge 2</span><span>{scores.judge2}/100</span></div>
-                        <Progress value={scores.judge2} className="h-3 transition-all duration-500" />
-                      </div>
-                      <div>
-                        <div className="flex justify-between mb-1 text-sm"><span>Judge 3</span><span>{scores.judge3}/100</span></div>
-                        <Progress value={scores.judge3} className="h-3 transition-all duration-500" />
-                      </div>
-                    </div>
+                  <div className="flex flex-col h-full">
+                    <h3 className="font-headline text-xl mb-2">Online Qualifiers</h3>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      The initial battleground where teams from across the nation compete in a fully online format.
+                    </p>
+                    <ul className="space-y-3 text-sm flex-grow">
+                      <li className="flex items-start"><Calendar className="mr-2 h-4 w-4 text-primary mt-0.5 shrink-0" /> <span><strong>Dates:</strong> 1st - 7th October</span></li>
+                      <li className="flex items-start"><Users className="mr-2 h-4 w-4 text-primary mt-0.5 shrink-0" /> <span>Open to all university teams</span></li>
+                      <li className="flex items-start"><Trophy className="mr-2 h-4 w-4 text-primary mt-0.5 shrink-0" /> <span>Top 15 teams qualify for the semi-finals</span></li>
+                      <li className="flex items-start"><Laptop className="mr-2 h-4 w-4 text-primary mt-0.5 shrink-0" /> <span>Two preliminary rounds with dynamic scoring</span></li>
+                    </ul>
+                    <Button variant="outline" className="mt-6 w-full">
+                      View Round Details <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
                   </div>
                 </div>
               </CardContent>
@@ -132,13 +126,24 @@ export default function EventStructure() {
                     <div className="md:col-span-2">
                       <h3 className="font-headline text-xl mb-4 text-center">Semi-Finals Stage</h3>
                       <div className="bg-muted aspect-video rounded-lg p-6 flex items-end justify-center space-x-4 border relative overflow-hidden">
-                        {semiFinalists.map(team => (
-                           <div key={team.rank} className="flex flex-col items-center transition-all duration-500 hover:scale-110" style={{bottom: `${(4-team.rank)*10}%`}}>
-                             <Avatar className="h-12 w-12 mb-2 border-2 border-primary">
-                               <AvatarImage src={`https://picsum.photos/seed/${team.name}/80`} data-ai-hint="person avatar" />
-                               <AvatarFallback>{team.name.charAt(0)}</AvatarFallback>
-                             </Avatar>
-                             <div className="bg-card p-2 rounded-t-md shadow-md text-center">
+                          {semiFinalists.map((team, index) => (
+                           <div key={team.rank} 
+                                className="flex flex-col items-center transition-all duration-500"
+                                style={{ 
+                                  transform: podiumVisible ? 'translateY(0)' : 'translateY(100%)',
+                                  transitionDelay: `${index * 100}ms`,
+                                  opacity: podiumVisible ? 1 : 0
+                                }}>
+                             <Tooltip>
+                               <TooltipTrigger asChild>
+                                  <Avatar className="h-12 w-12 mb-2 border-2 border-primary hover:border-accent cursor-pointer">
+                                    <AvatarImage src={`https://picsum.photos/seed/${team.name}/80`} data-ai-hint="person avatar" />
+                                    <AvatarFallback>{team.name.charAt(0)}</AvatarFallback>
+                                  </Avatar>
+                               </TooltipTrigger>
+                               <TooltipContent>Top Qualifier #{team.rank}</TooltipContent>
+                             </Tooltip>
+                             <div className={`bg-card p-2 rounded-t-md shadow-md text-center w-24 h-${16 - team.rank * 2}`}>
                                <p className="font-bold text-sm">{team.name}</p>
                                <p className="text-xs text-muted-foreground">Rank {team.rank}</p>
                              </div>
@@ -148,7 +153,10 @@ export default function EventStructure() {
                       </div>
                     </div>
                     <div>
-                      <h3 className="font-headline text-xl mb-4">Details</h3>
+                      <h3 className="font-headline text-xl mb-4">The Finalists Emerge</h3>
+                      <p className="text-sm text-muted-foreground mb-4">
+                        The top teams face off in a high-stakes, single-elimination bracket.
+                      </p>
                       <ul className="space-y-3 text-sm">
                         <li className="flex items-center"><Users className="mr-2 h-4 w-4 text-primary" /> 4 qualifying teams</li>
                         <li className="flex items-center"><Star className="mr-2 h-4 w-4 text-primary" /> Single elimination bracket</li>
