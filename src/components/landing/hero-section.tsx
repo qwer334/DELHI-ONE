@@ -1,5 +1,12 @@
+
+"use client";
+
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
+import { Calendar, PartyPopper, Zap } from 'lucide-react';
+import ScheduleDialog from '@/components/landing/schedule-dialog';
+
 
 export default function HeroSection() {
   return (
@@ -27,9 +34,14 @@ export default function HeroSection() {
           <Button size="lg" className="font-bold" asChild>
             <a href="https://s4ftsb1h.forms.app/delhi-debate-league-one" target="_blank" rel="noopener noreferrer">Register Now</a>
           </Button>
-          <Button size="lg" variant="outline" className="font-bold bg-background/30 backdrop-blur-sm">
-            View Schedule
-          </Button>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button size="lg" variant="outline" className="font-bold bg-background/30 backdrop-blur-sm">
+                View Schedule
+              </Button>
+            </DialogTrigger>
+            <ScheduleDialog />
+          </Dialog>
         </div>
       </div>
     </section>
