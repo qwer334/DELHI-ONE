@@ -88,34 +88,26 @@ export default function EventStructure() {
           <TabsContent value="finals">
             <Card className="mt-6">
               <CardContent className="p-6 text-center">
-                <h3 className="font-headline text-2xl mb-6">The Grand Finale</h3>
-                 <div className="flex justify-center items-end space-x-8">
-                    {/* Finalist 2 */}
-                    <div className="transition-all duration-700 delay-300 transform-gpu" style={{ transform: activeTab === 'finals' ? 'translateY(0)' : 'translateY(100%)', opacity: activeTab === 'finals' ? 1 : 0 }}>
-                       <Avatar className="h-24 w-24 mb-2 border-4 border-secondary">
-                          <AvatarImage src={`https://picsum.photos/seed/${finalists[1].name}/120`} data-ai-hint="person avatar" />
-                          <AvatarFallback>{finalists[1].name.charAt(0)}</AvatarFallback>
-                       </Avatar>
-                       <div className="h-24 w-32 bg-secondary rounded-t-lg flex flex-col justify-center items-center shadow-inner">
-                          <Award className="h-8 w-8 text-secondary-foreground" />
-                          <p className="font-bold mt-1">{finalists[1].name}</p>
-                          <p className="text-sm text-muted-foreground">Runner-up</p>
-                       </div>
+                <div className="flex flex-col h-full justify-center items-center text-center">
+                    <h3 className="font-headline text-2xl mb-4">The Grand Finale</h3>
+                    <p className="text-muted-foreground mb-6 max-w-2xl">
+                        The final showdown for the title of DDL 2025 Champion! The top 7 teams will compete for the ultimate prize.
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-6 text-lg">
+                        <div className="flex items-center gap-2">
+                        <Calendar className="h-6 w-6 text-primary" />
+                        <p><strong>Date:</strong> 11th October</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                        <Users className="h-6 w-6 text-primary" />
+                        <p>Top 7 teams</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                        <Trophy className="h-6 w-6 text-primary" />
+                        <p>Championship Title</p>
+                        </div>
                     </div>
-                    {/* Champion */}
-                     <div className="transition-all duration-700 transform-gpu" style={{ transform: activeTab === 'finals' ? 'translateY(0)' : 'translateY(100%)', opacity: activeTab === 'finals' ? 1 : 0 }}>
-                       <Avatar className="h-32 w-32 mb-2 border-4 border-primary">
-                          <AvatarImage src={`https://picsum.photos/seed/${finalists[0].name}/120`} data-ai-hint="person avatar" />
-                          <AvatarFallback>{finalists[0].name.charAt(0)}</AvatarFallback>
-                       </Avatar>
-                       <div className="h-36 w-40 bg-primary rounded-t-lg flex flex-col justify-center items-center shadow-inner">
-                          <Crown className="h-12 w-12 text-primary-foreground" />
-                          <p className="font-bold text-lg mt-1 text-primary-foreground">{finalists[0].name}</p>
-                           <p className="text-md text-background/80">Champion</p>
-                       </div>
-                    </div>
-                 </div>
-                 <p className="mt-8 text-muted-foreground">The final showdown for the title of DDL 2025 Champion!</p>
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
