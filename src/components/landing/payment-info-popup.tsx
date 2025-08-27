@@ -14,19 +14,8 @@ export default function PaymentInfoPopup() {
   useEffect(() => {
     const hasVisited = sessionStorage.getItem('ddlPaymentPopupVisited');
     if (!hasVisited) {
-      const timer = setTimeout(() => {
-        setIsPopupOpen(true);
-        sessionStorage.setItem('ddlPaymentPopupVisited', 'true');
-      }, 1000); // Popup appears after 1 second
-
-      const minimizeTimer = setTimeout(() => {
-        handleClose(false);
-      }, 8000); // Auto-minimize after 8 seconds from page load
-
-      return () => {
-        clearTimeout(timer);
-        clearTimeout(minimizeTimer);
-      };
+      setIsPopupOpen(true);
+      sessionStorage.setItem('ddlPaymentPopupVisited', 'true');
     } else {
         setIsMinimized(true);
     }
@@ -119,13 +108,12 @@ export default function PaymentInfoPopup() {
 
         <button 
           onClick={() => handleClose()} 
-          className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+          aria-label="Close and Minimize"
+          className="absolute right-4 top-4 rounded-sm p-1 opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 bg-background/50 hover:bg-background"
         >
-          <X className="h-4 w-4" />
-          <span className="sr-only">Close and Minimize</span>
+          <X className="h-5 w-5" />
         </button>
       </DialogContent>
     </Dialog>
   );
 }
-
