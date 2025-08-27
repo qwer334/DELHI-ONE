@@ -6,34 +6,25 @@ import { Button } from '@/components/ui/button';
 import { Handshake, Zap, Users, Tag, Award, Star, Mail } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger, DialogClose, DialogFooter } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { Separator } from '@/components/ui/separator';
 
 export default function PartnerKit() {
   const [isOpen, setIsOpen] = useState(false);
-  const [email, setEmail] = useState('');
-  const { toast } = useToast();
 
-  const handleApply = () => {
-    if (!email || !email.includes('@')) {
-      toast({
-        title: 'Invalid Email',
-        description: 'Please enter a valid email address.',
-        variant: 'destructive',
-      });
-      return;
-    }
+  const mailtoHref = `mailto:etant280@gmail.com?subject=${encodeURIComponent("DDL Society Partnership Application")}&body=${encodeURIComponent(`Dear DDL Team,
 
-    const subject = 'New Partner Request';
-    const body = `A new society with the email "${email}" has requested to partner with the Delhi Debate League.`;
-    window.location.href = `mailto:etant280@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    
-    toast({
-        title: 'Success!',
-        description: 'Your email client has been opened to send the request.',
-    });
-  };
+Please find our application for a society partnership below:
+
+- Name:
+- Phone:
+- College Name:
+- Society Name:
+- Society Instagram Handle:
+- Alternate Contact:
+
+Thank you!`)}`;
+
 
   return (
     <Card className="h-full flex flex-col">
@@ -86,31 +77,34 @@ export default function PartnerKit() {
               <DialogTrigger asChild>
                 <Button variant="outline">Apply as Partner</Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[425px]">
+              <DialogContent className="sm:max-w-md">
                 <DialogHeader>
                   <DialogTitle>Apply for Partnership</DialogTitle>
                   <DialogDescription>
-                    Enter your debate society's email address. We'll send your request to our team.
+                    To apply, please send an email to our team with the following details. Click the button below to open your email client.
                   </DialogDescription>
                 </DialogHeader>
-                <div className="grid gap-4 py-4">
-                  <div className="grid grid-cols-4 items-center gap-4">
-                    <label htmlFor="email" className="text-right">
-                      <Mail className="inline h-4 w-4"/> Email
-                    </label>
-                    <Input
-                      id="email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="society.email@university.edu"
-                      className="col-span-3"
-                    />
-                  </div>
+                <div className="my-4 space-y-2 text-sm text-muted-foreground">
+                    <p>• Your Name</p>
+                    <p>• Phone Number</p>
+                    <p>• College Name</p>
+                    <p>• Society Name</p>
+                    <p>• Society Instagram Handle</p>
+                    <p>• Alternate Contact</p>
                 </div>
-                <DialogFooter>
+                <Separator />
+                 <div className="flex items-center space-x-2 pt-4">
+                    <div className="grid flex-1 gap-2">
+                        <a href={mailtoHref} className="font-mono text-sm font-semibold p-3 bg-muted rounded-md flex items-center gap-2">
+                        <Mail className="h-4 w-4" /> etant280@gmail.com
+                        </a>
+                    </div>
+                </div>
+                <DialogFooter className="sm:justify-start mt-4">
                   <DialogClose asChild>
-                    <Button onClick={handleApply}>Submit Request</Button>
+                    <Button type="button" variant="secondary">
+                      Close
+                    </Button>
                   </DialogClose>
                 </DialogFooter>
               </DialogContent>
