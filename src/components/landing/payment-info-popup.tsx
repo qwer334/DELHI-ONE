@@ -4,9 +4,8 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { X, Ticket, CreditCard } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
+import { X, Ticket, CreditCard, QrCode } from 'lucide-react';
 
 export default function PaymentInfoPopup() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -15,14 +14,19 @@ export default function PaymentInfoPopup() {
   useEffect(() => {
     const hasVisited = sessionStorage.getItem('ddlPaymentPopupVisited');
     if (!hasVisited) {
-      setIsPopupOpen(true);
-      sessionStorage.setItem('ddlPaymentPopupVisited', 'true');
-
       const timer = setTimeout(() => {
-        handleClose(false);
-      }, 8000); // Auto-minimize after 8 seconds
+        setIsPopupOpen(true);
+        sessionStorage.setItem('ddlPaymentPopupVisited', 'true');
+      }, 1000); // Popup appears after 1 second
 
-      return () => clearTimeout(timer);
+      const minimizeTimer = setTimeout(() => {
+        handleClose(false);
+      }, 8000); // Auto-minimize after 8 seconds from page load
+
+      return () => {
+        clearTimeout(timer);
+        clearTimeout(minimizeTimer);
+      };
     } else {
         setIsMinimized(true);
     }
@@ -55,7 +59,7 @@ export default function PaymentInfoPopup() {
 
   return (
     <Dialog open={isPopupOpen} onOpenChange={(open) => !open && handleClose()}>
-      <DialogContent className="max-w-lg" onInteractOutside={(e) => e.preventDefault()}>
+      <DialogContent className="max-w-lg" onInteractOutside={(e) => { e.preventDefault(); handleClose(); }}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 font-headline text-2xl">
             <Ticket className="h-6 w-6 text-primary" />
@@ -83,19 +87,33 @@ export default function PaymentInfoPopup() {
                     You can check your registration/payment status on the website 24 hours after registration.
                 </p>
             </div>
-            <div className="flex flex-col items-center justify-center text-center">
-                 <p className="font-semibold mb-2">Scan to Pay via UPI</p>
-                 <a href="https://file.forms.app/formfile/68af2825ad4c9d000216b5ed/f70bb888-835e-11f0-8a0d-0242ac120004" target="_blank" rel="noopener noreferrer">
-                    <Image 
-                        src="https://file.forms.app/formfile/68af2825ad4c9d000216b5ed/f70bb888-835e-11f0-8a0d-0242ac120004"
-                        alt="UPI QR Code"
-                        width={200}
-                        height={200}
-                        className="rounded-lg border shadow-md"
-                        data-ai-hint="qr code"
-                    />
-                 </a>
-                 <p className="text-xs text-muted-foreground mt-2">(Click QR code to enlarge)</p>
+            <div className="flex flex-col items-center justify-center text-center space-y-4 pt-4 md:pt-0">
+                 <p className="font-semibold">Pay via UPI</p>
+                <Dialog>
+                    <DialogTrigger asChild>
+                        <Button variant="outline">
+                            <QrCode className="mr-2 h-4 w-4" />
+                            Show QR Code
+                        </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-xs">
+                         <DialogHeader>
+                            <DialogTitle>Scan to Pay</DialogTitle>
+                         </DialogHeader>
+                         <div className="flex justify-center p-4">
+                            <a href="https://file.forms.app/formfile/68af2825ad4c9d000216b5ed/f70bb888-835e-11f0-8a0d-0242ac120004" target="_blank" rel="noopener noreferrer">
+                                <Image 
+                                    src="https://file.forms.app/formfile/68af2825ad4c9d000216b5ed/f70bb888-835e-11f0-8a0d-0242ac120004"
+                                    alt="UPI QR Code"
+                                    width={250}
+                                    height={250}
+                                    className="rounded-lg border shadow-md"
+                                    data-ai-hint="qr code"
+                                />
+                            </a>
+                         </div>
+                    </DialogContent>
+                </Dialog>
             </div>
         </div>
 
@@ -110,3 +128,4 @@ export default function PaymentInfoPopup() {
     </Dialog>
   );
 }
+
