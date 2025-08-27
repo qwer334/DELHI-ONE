@@ -1,16 +1,42 @@
+
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Trophy, Sparkles, CircleDollarSign } from 'lucide-react';
 
 const TARGET_PRIZE_POOL = 100000;
 
 export default function PrizePool() {
   const [prize, setPrize] = useState(0);
+  const [isInView, setIsInView] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Ensure this runs only on the client
-    if (typeof window === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsInView(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.1, // Trigger when 10% of the element is visible
+      }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isInView) return;
 
     const animationDuration = 2000; // 2 seconds
     const frameDuration = 1000 / 60; // 60fps
@@ -30,10 +56,10 @@ export default function PrizePool() {
     }, frameDuration);
 
     return () => clearInterval(counter);
-  }, []);
+  }, [isInView]);
 
   return (
-    <section className="text-center">
+    <section ref={sectionRef} className="text-center">
       <div className="relative inline-block">
         <Trophy className="h-16 w-16 mx-auto text-primary" />
         <Sparkles className="absolute -top-2 -left-4 h-6 w-6 text-yellow-400 animate-pulse" />
