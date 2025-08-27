@@ -5,7 +5,7 @@ import PrizePool from '@/components/landing/prize-pool';
 import SponsorShowcase from '@/components/landing/sponsor-showcase';
 import PartnerKit from '@/components/landing/partner-kit';
 import Footer from '@/components/landing/footer';
-import { Separator } from '@/components/ui/separator';
+import VerificationCheck from '@/components/landing/verification-check';
 
 export default function Home() {
   return (
@@ -16,6 +16,7 @@ export default function Home() {
         <div className="container mx-auto px-4 py-16 sm:py-24 space-y-24">
           <EventStructure />
           <PrizePool />
+          <VerificationCheck />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
             <div className="md:col-span-1">
                <SponsorShowcase />
