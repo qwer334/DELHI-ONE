@@ -110,9 +110,6 @@ export default function EventStructure() {
                       <li className="flex items-start"><Trophy className="mr-2 h-4 w-4 text-primary mt-0.5 shrink-0" /> <span>Top 15 teams qualify for the semi-finals</span></li>
                       <li className="flex items-start"><Laptop className="mr-2 h-4 w-4 text-primary mt-0.5 shrink-0" /> <span>Two preliminary rounds with dynamic scoring</span></li>
                     </ul>
-                    <Button variant="outline" className="mt-6 w-full">
-                      View Round Details <ChevronRight className="ml-2 h-4 w-4" />
-                    </Button>
                   </div>
                 </div>
               </CardContent>
