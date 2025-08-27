@@ -24,7 +24,9 @@ export default function HeroSection() {
           Where voices clash, ideas ignite, and champions are forged. Witness the pinnacle of collegiate debating.
         </p>
         <div className="mt-8 flex justify-center gap-4">
-          <Button size="lg" className="font-bold">Register Now</Button>
+          <Button size="lg" className="font-bold" asChild>
+            <a href="https://s4ftsb1h.forms.app/delhi-debate-league-one" target="_blank" rel="noopener noreferrer">Register Now</a>
+          </Button>
           <Button size="lg" variant="outline" className="font-bold bg-background/30 backdrop-blur-sm">
             View Schedule
           </Button>
