@@ -1,8 +1,13 @@
+
+"use client";
+
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Heart } from 'lucide-react';
+import { Heart, Mail } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
+import { DialogClose } from '@radix-ui/react-dialog';
 
 export default function SponsorShowcase() {
   return (
@@ -26,12 +31,36 @@ export default function SponsorShowcase() {
               <p className="font-headline text-2xl font-bold mt-4">ZYNQ</p>
           </CardContent>
         </Card>
-        <Button className="mt-8 font-bold" size="lg" asChild>
-            <a href="#">
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button className="mt-8 font-bold" size="lg">
                 <Heart className="mr-2"/>
                 Sponsor Us
-            </a>
-        </Button>
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle>Become a Sponsor</DialogTitle>
+              <DialogDescription>
+                We'd love to partner with you. To get started, please send an email to our sponsorship team.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="flex items-center space-x-2">
+              <div className="grid flex-1 gap-2">
+                <a href="mailto:zynqapp@gmail.com" className="font-mono text-sm font-semibold p-3 bg-muted rounded-md flex items-center gap-2">
+                  <Mail className="h-4 w-4" /> zynqapp@gmail.com
+                </a>
+              </div>
+            </div>
+            <DialogFooter className="sm:justify-start">
+              <DialogClose asChild>
+                <Button type="button" variant="secondary">
+                  Close
+                </Button>
+              </DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
     </section>
   );
