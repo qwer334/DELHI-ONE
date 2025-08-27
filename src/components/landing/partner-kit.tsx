@@ -1,13 +1,39 @@
+
 "use client";
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Handshake, Zap, Users, Tag, Award, Star } from 'lucide-react';
+import { Handshake, Zap, Users, Tag, Award, Star, Mail } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger, DialogClose, DialogFooter } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 
 export default function PartnerKit() {
   const [isOpen, setIsOpen] = useState(false);
+  const [email, setEmail] = useState('');
+  const { toast } = useToast();
+
+  const handleApply = () => {
+    if (!email || !email.includes('@')) {
+      toast({
+        title: 'Invalid Email',
+        description: 'Please enter a valid email address.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    const subject = 'New Partner Request';
+    const body = `A new society with the email "${email}" has requested to partner with the Delhi Debate League.`;
+    window.location.href = `mailto:etant280@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    
+    toast({
+        title: 'Success!',
+        description: 'Your email client has been opened to send the request.',
+    });
+  };
 
   return (
     <Card className="h-full flex flex-col">
@@ -56,9 +82,39 @@ export default function PartnerKit() {
             <Button onClick={() => setIsOpen(!isOpen)}>
             {isOpen ? 'Hide Benefits' : 'View Benefits'}
             </Button>
-            <Button variant="outline" asChild>
-                <a href="#">Apply as Partner</a>
-            </Button>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="outline">Apply as Partner</Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>Apply for Partnership</DialogTitle>
+                  <DialogDescription>
+                    Enter your debate society's email address. We'll send your request to our team.
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="grid gap-4 py-4">
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <label htmlFor="email" className="text-right">
+                      <Mail className="inline h-4 w-4"/> Email
+                    </label>
+                    <Input
+                      id="email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="society.email@university.edu"
+                      className="col-span-3"
+                    />
+                  </div>
+                </div>
+                <DialogFooter>
+                  <DialogClose asChild>
+                    <Button onClick={handleApply}>Submit Request</Button>
+                  </DialogClose>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
         </div>
       </CardContent>
     </Card>
