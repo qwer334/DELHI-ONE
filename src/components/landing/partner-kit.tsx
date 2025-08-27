@@ -12,7 +12,7 @@ import { Separator } from '@/components/ui/separator';
 export default function PartnerKit() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const mailtoHref = `mailto:etant280@gmail.com?subject=${encodeURIComponent("DDL Society Partnership Application")}&body=${encodeURIComponent(`Dear DDL Team,
+  const mailtoHref = `mailto:zynqapp@gmail.com?subject=${encodeURIComponent("DDL Society Partnership Application")}&body=${encodeURIComponent(`Dear DDL Team,
 
 Please find our application for a society partnership below:
 
@@ -96,7 +96,7 @@ Thank you!`)}`;
                  <div className="flex items-center space-x-2 pt-4">
                     <div className="grid flex-1 gap-2">
                         <a href={mailtoHref} className="font-mono text-sm font-semibold p-3 bg-muted rounded-md flex items-center gap-2">
-                        <Mail className="h-4 w-4" /> etant280@gmail.com
+                        <Mail className="h-4 w-4" /> zynqapp@gmail.com
                         </a>
                     </div>
                 </div>
