@@ -6,6 +6,7 @@ import SponsorShowcase from '@/components/landing/sponsor-showcase';
 import PartnerKit from '@/components/landing/partner-kit';
 import Footer from '@/components/landing/footer';
 import VerificationCheck from '@/components/landing/verification-check';
+import PaymentInfoPopup from '@/components/landing/payment-info-popup';
 
 export default function Home() {
   return (
@@ -28,6 +29,7 @@ export default function Home() {
         </div>
       </main>
       <Footer />
+      <PaymentInfoPopup />
     </div>
   );
 }

@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'file.forms.app',
+        port: '',
+        pathname: '/**',
+      }
     ],
   },
 };
