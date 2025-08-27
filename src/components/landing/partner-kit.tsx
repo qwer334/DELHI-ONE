@@ -16,7 +16,7 @@ export default function PartnerKit() {
           <Handshake className="h-8 w-8 text-primary" />
           <div>
             <CardTitle className="font-headline text-2xl">Society Partnerships</CardTitle>
-            <CardDescription>Exclusive benefits for college debate societies.</CardDescription>
+            <CardDescription>Our partnership program is free. See the benefits!</CardDescription>
           </div>
         </div>
       </CardHeader>
@@ -52,9 +52,14 @@ export default function PartnerKit() {
             </div>
           </div>
         </div>
-        <Button onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? 'Hide Benefits' : 'View Benefits'}
-        </Button>
+        <div className="flex flex-col sm:flex-row gap-4">
+            <Button onClick={() => setIsOpen(!isOpen)}>
+            {isOpen ? 'Hide Benefits' : 'View Benefits'}
+            </Button>
+            <Button variant="outline" asChild>
+                <a href="#">Apply as Partner</a>
+            </Button>
+        </div>
       </CardContent>
     </Card>
   );
