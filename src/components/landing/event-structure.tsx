@@ -1,18 +1,12 @@
+
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Laptop, Mic, Trophy, Users, Star, Video, Crown, Award, Calendar } from "lucide-react";
-
-const semiFinalists = [
-  { name: "Logic Lords", rank: 1 },
-  { name: "Rhetoric Rebels", rank: 2 },
-  { name: "Dialectic Dynamos", rank: 3 },
-  { name: "Ethos Enforcers", rank: 4 },
-];
 
 const finalists = [
   { name: "Logic Lords", rank: 1 },
@@ -21,16 +15,6 @@ const finalists = [
 
 export default function EventStructure() {
   const [activeTab, setActiveTab] = useState("online");
-  const [podiumVisible, setPodiumVisible] = useState(false);
-
-  useEffect(() => {
-    if (activeTab === 'semifinals') {
-      const timer = setTimeout(() => setPodiumVisible(true), 100);
-      return () => clearTimeout(timer);
-    } else {
-      setPodiumVisible(false);
-    }
-  }, [activeTab]);
 
   return (
     <section>
@@ -77,55 +61,26 @@ export default function EventStructure() {
           <TabsContent value="semifinals">
             <Card className="mt-6">
               <CardContent className="p-6">
-                 <div className="grid md:grid-cols-3 gap-8">
-                    <div className="md:col-span-2">
-                      <h3 className="font-headline text-xl mb-4 text-center">Semi-Finals Stage</h3>
-                      <div className="bg-muted aspect-video rounded-lg p-6 flex items-end justify-center space-x-4 border relative overflow-hidden">
-                          {semiFinalists.map((team, index) => (
-                           <div key={team.rank} 
-                                className="flex flex-col items-center transition-all duration-500"
-                                style={{ 
-                                  transform: podiumVisible ? 'translateY(0)' : 'translateY(100%)',
-                                  transitionDelay: `${index * 100}ms`,
-                                  opacity: podiumVisible ? 1 : 0
-                                }}>
-                             <Tooltip>
-                               <TooltipTrigger asChild>
-                                  <Avatar className="h-12 w-12 mb-2 border-2 border-primary hover:border-accent cursor-pointer">
-                                    <AvatarImage src={`https://picsum.photos/seed/${team.name}/80`} data-ai-hint="person avatar" />
-                                    <AvatarFallback>{team.name.charAt(0)}</AvatarFallback>
-                                  </Avatar>
-                               </TooltipTrigger>
-                               <TooltipContent>Top Qualifier #{team.rank}</TooltipContent>
-                             </Tooltip>
-                             <div className={`bg-card p-2 rounded-t-md shadow-md text-center w-24 h-${16 - team.rank * 2}`}>
-                               <p className="font-bold text-sm">{team.name}</p>
-                               <p className="text-xs text-muted-foreground">Rank {team.rank}</p>
-                             </div>
-                           </div>
-                        ))}
-                         <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-background/50 to-transparent" />
-                      </div>
+                <div className="flex flex-col h-full justify-center items-center text-center">
+                  <h3 className="font-headline text-2xl mb-4">Semi-Finals Stage</h3>
+                  <p className="text-muted-foreground mb-6 max-w-2xl">
+                    The top 15 teams face off in a high-stakes, single-elimination bracket. The entire event will be live-streamed for a global audience.
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-6 text-lg">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="h-6 w-6 text-primary" />
+                      <p><strong>Date:</strong> 11th October</p>
                     </div>
-                    <div>
-                      <h3 className="font-headline text-xl mb-4">The Finalists Emerge</h3>
-                      <p className="text-sm text-muted-foreground mb-4">
-                        The top teams face off in a high-stakes, single-elimination bracket.
-                      </p>
-                      <ul className="space-y-3 text-sm">
-                        <li className="flex items-center"><Users className="mr-2 h-4 w-4 text-primary" /> 4 qualifying teams</li>
-                        <li className="flex items-center"><Star className="mr-2 h-4 w-4 text-primary" /> Single elimination bracket</li>
-                        <li className="flex items-center"><Video className="mr-2 h-4 w-4 text-primary" /> Live streamed event</li>
-                      </ul>
-                       <div className="mt-6">
-                          <h4 className="font-semibold mb-2">Audience & VIPs</h4>
-                          <div className="flex space-x-2">
-                             {[...Array(5)].map((_, i) => <Users key={i} className="h-6 w-6 text-muted-foreground animate-pulse" style={{animationDelay: `${i*100}ms`}}/>)}
-                             {[...Array(2)].map((_, i) => <Star key={i} className="h-6 w-6 text-primary animate-pulse" style={{animationDelay: `${(i+5)*100}ms`}}/>)}
-                          </div>
-                        </div>
+                    <div className="flex items-center gap-2">
+                      <Users className="h-6 w-6 text-primary" />
+                      <p>15 qualifying teams</p>
                     </div>
-                 </div>
+                    <div className="flex items-center gap-2">
+                      <Video className="h-6 w-6 text-primary" />
+                      <p>Live streamed event</p>
+                    </div>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
