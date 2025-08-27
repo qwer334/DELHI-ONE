@@ -8,28 +8,28 @@ const scheduleItems = [
     {
         icon: PenSquare,
         title: 'Registration Deadline',
-        date: '15th September 2024',
+        date: '15th September 2025',
         description: 'Registrations are currently open!',
         color: 'text-green-400'
     },
     {
         icon: Zap,
         title: 'Preliminary Round 1',
-        date: '4th October 2024',
+        date: '4th October 2025',
         description: 'The first wave of debates begins.',
         color: 'text-blue-400'
     },
     {
         icon: Zap,
         title: 'Preliminary Round 2',
-        date: '6th - 7th October 2024',
+        date: '6th - 7th October 2025',
         description: 'The competition intensifies.',
         color: 'text-purple-400'
     },
     {
         icon: Trophy,
         title: 'Grand Finale',
-        date: '11th October 2024',
+        date: '11th October 2025',
         description: 'Champions will be crowned.',
         color: 'text-yellow-400'
     }

@@ -12,8 +12,7 @@ export default function PaymentInfoPopup() {
   const [isMinimized, setIsMinimized] = useState(false);
 
   useEffect(() => {
-    // Always show the popup on initial load, but start it minimized if the user has interacted with it.
-    // This logic is simplified to just show it once per component mount lifecycle.
+    // Always show the popup on initial load
     const timeoutId = setTimeout(() => {
         setIsPopupOpen(true);
     }, 500); // A small delay to let the page render first

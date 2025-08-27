@@ -65,7 +65,7 @@ export default function Footer() {
             <Button variant="ghost" size="icon" asChild>
               <a href="#" aria-label="Facebook"><Facebook className="h-5 w-5" /></a>
             </Button>
-            <span className="text-sm text-muted-foreground ml-4 hidden lg:block">&copy; 2024 Delhi Debate League. All Rights Reserved.</span>
+            <span className="text-sm text-muted-foreground ml-4 hidden lg:block">&copy; 2025 Delhi Debate League. All Rights Reserved.</span>
           </div>
         </div>
       </div>
