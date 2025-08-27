@@ -21,12 +21,11 @@ export default function SponsorShowcase() {
           <CardContent className="flex flex-col items-center justify-center p-6 transition-all duration-300 group-hover:bg-primary/10 relative">
              <Badge variant="secondary" className="absolute top-4 right-4 bg-primary/20 text-primary-foreground">Title Sponsor</Badge>
              <Image
-                src={`https://picsum.photos/seed/ZYNQ/400/200`}
+                src="https://instagram.fdel73-1.fna.fbcdn.net/v/t51.2885-19/518208006_17845772067525613_5780901540898299447_n.jpg?stp=dst-jpg_s320x320_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fdel73-1.fna.fbcdn.net&_nc_cat=101&_nc_oc=Q6cZ2QF5Vu2XQ9IAjj1jWMz7_9zkP8wabxwhfo24Q-39fvn_J_B0HkZ0imX5F41wRST13wCOLAPDH0gabB3iHMSZ1Tan&_nc_ohc=RHjFNaTcA1QQ7kNvwFjEatJ&_nc_gid=SMbM8uAVNc9pVUZnJzbNfQ&edm=AOQ1c0wBAAAA&ccb=7-5&oh=00_AfVUKRTEWXSn73ttfVJtlXyxqAlo0bUKl5FEqxdF2rQUow&oe=68B51D83&_nc_sid=8b3546"
                 alt={`ZYNQ logo`}
-                data-ai-hint="tech company logo"
-                width={300}
+                width={150}
                 height={150}
-                className="transition-all duration-300 group-hover:scale-110"
+                className="transition-all duration-300 group-hover:scale-110 rounded-full"
               />
               <p className="font-headline text-2xl font-bold mt-4">ZYNQ</p>
           </CardContent>
