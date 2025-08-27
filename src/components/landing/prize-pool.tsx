@@ -2,12 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { Trophy, Sparkles, CircleDollarSign } from 'lucide-react';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
 
 const TARGET_PRIZE_POOL = 100000;
 
@@ -48,28 +42,13 @@ export default function PrizePool() {
 
       <h2 className="font-headline text-4xl md:text-5xl font-bold mt-4">TOTAL PRIZE POOL</h2>
       
-      <TooltipProvider>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <div className="mt-4 font-headline text-6xl md:text-8xl font-extrabold text-primary tracking-tighter cursor-pointer relative inline-flex items-center">
-               <CircleDollarSign className="h-12 w-12 text-yellow-400/80 absolute -left-16 bottom-2 opacity-50" />
-               ₹{prize.toLocaleString('en-IN')}
-               <CircleDollarSign className="h-12 w-12 text-yellow-400/80 absolute -right-16 bottom-2 opacity-50" />
-            </div>
-          </TooltipTrigger>
-          <TooltipContent className="bg-popover text-popover-foreground p-4 max-w-xs text-left">
-            <h4 className="font-bold font-headline mb-2">What's in the Pool?</h4>
-            <ul className="list-disc list-inside space-y-1 text-sm">
-              <li><strong>Cash Prize:</strong> For the top 3 teams.</li>
-              <li><strong>Exclusive Goodies:</strong> Merch from Apex Gear.</li>
-              <li><strong>Internship Opportunities:</strong> With Innovate Corp.</li>
-              <li><strong>Powered By:</strong> Generous support from Quantum Solutions & Starlight Media.</li>
-            </ul>
-          </TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
+      <div className="mt-4 font-headline text-6xl md:text-8xl font-extrabold text-primary tracking-tighter relative inline-flex items-center">
+          <CircleDollarSign className="h-12 w-12 text-yellow-400/80 absolute -left-16 bottom-2 opacity-50" />
+          ₹{prize.toLocaleString('en-IN')}
+          <CircleDollarSign className="h-12 w-12 text-yellow-400/80 absolute -right-16 bottom-2 opacity-50" />
+      </div>
 
-      <p className="text-lg text-muted-foreground mt-2">Hover over the prize amount for more details!</p>
+      <p className="text-lg text-muted-foreground mt-2">Our cash prize is real cash and will be given to the winner immediately.</p>
     </section>
   );
 }
