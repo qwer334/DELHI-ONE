@@ -4,16 +4,8 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { Laptop, Mic, Trophy, Users, Star, Video, Crown, Award, Calendar, ChevronRight } from "lucide-react";
-
-const onlineRounds = {
-  teamA: "Debate-a-Saurus",
-  teamB: "Argue-Nauts",
-  topic: "Impact of AI on Modern Workplaces",
-  rules: "7-min speeches, 3-min rebuttals. POIs allowed."
-};
+import { Laptop, Mic, Trophy, Users, Star, Video, Crown, Award, Calendar } from "lucide-react";
 
 const semiFinalists = [
   { name: "Logic Lords", rank: 1 },
@@ -58,58 +50,24 @@ export default function EventStructure() {
           <TabsContent value="online">
             <Card className="mt-6 overflow-hidden">
               <CardContent className="p-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-                  <div className="md:col-span-2">
-                    <div className="relative aspect-video rounded-lg p-4 flex flex-col items-center justify-center bg-muted border">
-                      <div className="w-full h-full bg-background rounded-md p-4 flex items-center justify-around">
-                         <Tooltip>
-                          <TooltipTrigger asChild>
-                            <div className="flex flex-col items-center space-y-2 text-center">
-                              <Avatar className="h-16 w-16 md:h-20 md:w-20 border-4 border-primary/50 transition-transform hover:scale-110">
-                                <AvatarImage src="https://picsum.photos/seed/teamA/100" data-ai-hint="person avatar" />
-                                <AvatarFallback>A</AvatarFallback>
-                              </Avatar>
-                              <span className="font-bold text-sm md:text-base">{onlineRounds.teamA}</span>
-                            </div>
-                           </TooltipTrigger>
-                           <TooltipContent>
-                             <p><strong>Topic:</strong> {onlineRounds.topic}</p>
-                             <p><strong>Rules:</strong> {onlineRounds.rules}</p>
-                           </TooltipContent>
-                         </Tooltip>
-                        
-                        <span className="text-2xl font-bold text-primary mx-4">VS</span>
-
-                        <Tooltip>
-                           <TooltipTrigger asChild>
-                            <div className="flex flex-col items-center space-y-2 text-center">
-                               <Avatar className="h-16 w-16 md:h-20 md:w-20 border-4 border-primary/50 transition-transform hover:scale-110">
-                                <AvatarImage src="https://picsum.photos/seed/teamB/100" data-ai-hint="person avatar" />
-                                <AvatarFallback>B</AvatarFallback>
-                               </Avatar>
-                               <span className="font-bold text-sm md:text-base">{onlineRounds.teamB}</span>
-                             </div>
-                           </TooltipTrigger>
-                           <TooltipContent>
-                             <p><strong>Topic:</strong> {onlineRounds.topic}</p>
-                             <p><strong>Rules:</strong> {onlineRounds.rules}</p>
-                           </TooltipContent>
-                         </Tooltip>
-                      </div>
-                      <div className="w-[105%] h-5 bg-secondary rounded-b-md absolute -bottom-2 border-x border-b" />
+                <div className="flex flex-col h-full justify-center items-center text-center">
+                  <h3 className="font-headline text-2xl mb-4">Online Qualifiers</h3>
+                  <p className="text-muted-foreground mb-6 max-w-2xl">
+                    The initial battleground where teams from across the nation compete in a fully online format. Two preliminary rounds with dynamic scoring will determine who moves on.
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-6 text-lg">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="h-6 w-6 text-primary" />
+                      <p><strong>Dates:</strong> 1st - 7th October</p>
                     </div>
-                  </div>
-                  <div className="flex flex-col h-full">
-                    <h3 className="font-headline text-xl mb-2">Online Qualifiers</h3>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      The initial battleground where teams from across the nation compete in a fully online format.
-                    </p>
-                    <ul className="space-y-3 text-sm flex-grow">
-                      <li className="flex items-start"><Calendar className="mr-2 h-4 w-4 text-primary mt-0.5 shrink-0" /> <span><strong>Dates:</strong> 1st - 7th October</span></li>
-                      <li className="flex items-start"><Users className="mr-2 h-4 w-4 text-primary mt-0.5 shrink-0" /> <span>Open to all university teams</span></li>
-                      <li className="flex items-start"><Trophy className="mr-2 h-4 w-4 text-primary mt-0.5 shrink-0" /> <span>Top 15 teams qualify for the semi-finals</span></li>
-                      <li className="flex items-start"><Laptop className="mr-2 h-4 w-4 text-primary mt-0.5 shrink-0" /> <span>Two preliminary rounds with dynamic scoring</span></li>
-                    </ul>
+                    <div className="flex items-center gap-2">
+                      <Users className="h-6 w-6 text-primary" /> 
+                      <p>Open to all university teams</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Trophy className="h-6 w-6 text-primary" />
+                      <p>Top 15 teams qualify</p>
+                    </div>
                   </div>
                 </div>
               </CardContent>
