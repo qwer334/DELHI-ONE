@@ -14,20 +14,12 @@ export default function PaymentInfoPopup() {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    // Component has mounted, so we are on the client.
     setIsClient(true);
+    const timer = setTimeout(() => {
+      setIsPopupOpen(true);
+    }, 500);
+    return () => clearTimeout(timer);
   }, []);
-
-  useEffect(() => {
-    // This effect runs only on the client, after the component has mounted.
-    if (isClient) {
-      const timer = setTimeout(() => {
-        setIsPopupOpen(true);
-      }, 500); // Small delay to ensure the page is stable
-
-      return () => clearTimeout(timer);
-    }
-  }, [isClient]);
 
   const handleClose = (shouldStayMinimized = true) => {
     setIsPopupOpen(false);
@@ -41,7 +33,6 @@ export default function PaymentInfoPopup() {
     setIsMinimized(false);
   }
 
-  // Render nothing on the server to avoid any mismatch.
   if (!isClient) {
     return null;
   }
