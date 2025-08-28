@@ -5,7 +5,8 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
-import { X, Ticket, CreditCard, QrCode } from 'lucide-react';
+import { X, Ticket, CreditCard, QrCode, PartyPopper } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
 export default function PaymentInfoPopup() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -48,15 +49,19 @@ export default function PaymentInfoPopup() {
   return (
     <Dialog open={isPopupOpen} onOpenChange={(open) => !open && handleClose()}>
       <DialogContent className="max-w-lg" onInteractOutside={(e) => { e.preventDefault(); handleClose(); }}>
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 font-headline text-2xl">
-            <Ticket className="h-6 w-6 text-primary" />
-            Payment Information
-          </DialogTitle>
-          <DialogDescription>
-            Registration fees and payment details for DDL 2025 Season 1.
-          </DialogDescription>
+        <DialogHeader className="text-center">
+            <div className="flex justify-center items-center">
+                <PartyPopper className="h-8 w-8 text-primary" />
+            </div>
+            <DialogTitle className="font-headline text-3xl font-bold">
+                Welcome to the Delhi Debate League!
+            </DialogTitle>
+            <DialogDescription className="text-lg text-muted-foreground !mt-4">
+                Got the gift of gab? The prize pool is waiting for a worthy champion. Could it be you?
+            </DialogDescription>
         </DialogHeader>
+
+        <Separator className="my-4" />
         
         <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             <div className="space-y-4">

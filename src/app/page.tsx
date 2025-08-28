@@ -11,6 +11,7 @@ import PaymentInfoPopup from '@/components/landing/payment-info-popup';
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <PaymentInfoPopup />
       <Header />
       <main className="flex-1">
         <HeroSection />
@@ -29,7 +30,6 @@ export default function Home() {
         </div>
       </main>
       <Footer />
-      <PaymentInfoPopup />
     </div>
   );
 }
