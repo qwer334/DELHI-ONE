@@ -35,7 +35,7 @@ export default function PrizePool() {
     );
 
     if (sectionRef.current) {
-      observer.observe(sectionref.current);
+      observer.observe(sectionRef.current);
     }
 
     return () => {

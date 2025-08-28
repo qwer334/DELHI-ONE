@@ -43,7 +43,7 @@ Thank you!`)}`;
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? 'Close benefits card' : 'Reveal partnership benefits'}
         >
-          <div className={cn("relative w-full h-full preserve-3d transition-transform duration-700", isOpen && "rotate-y-180")}>
+          <div className={cn("relative w-full h-full transform-style-3d transition-transform duration-700", isOpen && "rotate-y-180")}>
             {/* Front of card */}
             <div className="absolute w-full h-full backface-hidden flex items-center justify-center flex-col bg-secondary rounded-lg border-2 border-primary/50 shadow-lg text-center p-4">
                 <Users className="w-16 h-16 text-primary" />
@@ -113,20 +113,4 @@ Thank you!`)}`;
       </CardContent>
     </Card>
   );
-}
-
-// Add custom utilities to a separate css file if needed, but for now, we can use a style tag for simplicity.
-// In a real app, this would be in globals.css.
-const styles = `
-.perspective-1000 { perspective: 1000px; }
-.preserve-3d { transform-style: preserve-3d; }
-.rotate-y-180 { transform: rotateY(180deg); }
-.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-`;
-
-if (typeof window !== 'undefined') {
-    const styleSheet = document.createElement("style");
-    styleSheet.type = "text/css";
-    styleSheet.innerText = styles;
-    document.head.appendChild(styleSheet);
 }
