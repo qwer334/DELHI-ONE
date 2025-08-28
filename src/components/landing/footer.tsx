@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Twitter, Instagram, Facebook } from 'lucide-react';
 
 const EVENT_DATE = new Date("2025-10-12T09:00:00");
 
@@ -56,15 +55,6 @@ export default function Footer() {
             ))}
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" asChild>
-              <a href="#" aria-label="Twitter"><Twitter className="h-5 w-5" /></a>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <a href="#" aria-label="Instagram"><Instagram className="h-5 w-5" /></a>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <a href="#" aria-label="Facebook"><Facebook className="h-5 w-5" /></a>
-            </Button>
             <span className="text-sm text-muted-foreground ml-4 hidden lg:block">&copy; 2025 Delhi Debate League. All Rights Reserved.</span>
           </div>
         </div>
