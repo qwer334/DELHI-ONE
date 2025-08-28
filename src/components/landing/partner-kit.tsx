@@ -33,7 +33,7 @@ Thank you!`)}`;
           <Handshake className="h-8 w-8 text-primary" />
           <div>
             <CardTitle className="font-headline text-2xl">Society Partnerships</CardTitle>
-            <CardDescription>Our partnership program is free. See the benefits!</CardDescription>
+            <CardDescription>Our partnership program is free to apply. See the benefits!</CardDescription>
           </div>
         </div>
       </CardHeader>
@@ -55,7 +55,7 @@ Thank you!`)}`;
               <div className="mt-2 text-muted-foreground space-y-3 text-sm">
                 <div className="flex items-center gap-2">
                   <Tag className="h-5 w-5 text-primary" />
-                  <span><span className='font-bold'>₹1500</span> reg. for first 3 teams</span>
+                  <span><span className='font-bold'>₹1500</span> reg. for first 5 teams</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Star className="h-5 w-5 text-primary" />
