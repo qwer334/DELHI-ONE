@@ -14,20 +14,18 @@ export default function PaymentInfoPopup() {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    // This timeout ensures the component renders only after the initial client render,
-    // which helps to avoid hydration errors caused by browser extensions.
-    const timeoutId = setTimeout(() => setIsClient(true), 1);
-    
-    return () => clearTimeout(timeoutId);
+    // Component has mounted, so we are on the client.
+    setIsClient(true);
   }, []);
 
   useEffect(() => {
+    // This effect runs only on the client, after the component has mounted.
     if (isClient) {
-      const timeoutId = setTimeout(() => {
-          setIsPopupOpen(true);
-      }, 500); 
+      const timer = setTimeout(() => {
+        setIsPopupOpen(true);
+      }, 500); // Small delay to ensure the page is stable
 
-      return () => clearTimeout(timeoutId);
+      return () => clearTimeout(timer);
     }
   }, [isClient]);
 
@@ -43,6 +41,7 @@ export default function PaymentInfoPopup() {
     setIsMinimized(false);
   }
 
+  // Render nothing on the server to avoid any mismatch.
   if (!isClient) {
     return null;
   }
