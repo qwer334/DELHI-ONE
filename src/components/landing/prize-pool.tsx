@@ -14,7 +14,7 @@ const prizes = [
     { name: 'Society Excellence Award – Best Partner Society', amount: '10,000', icon: Users },
 ];
 
-const TARGET_PRIZE_POOL = 62000;
+const TARGET_PRIZE_POOL = 100000;
 
 export default function PrizePool() {
   const [prize, setPrize] = useState(0);
@@ -102,6 +102,7 @@ export default function PrizePool() {
                 </div>
             </CardContent>
         </Card>
+        <p className="text-lg text-muted-foreground mt-4 italic">...and many more surprise prizes await!</p>
       </div>
 
     </section>
