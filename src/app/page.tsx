@@ -7,10 +7,12 @@ import PartnerKit from '@/components/landing/partner-kit';
 import Footer from '@/components/landing/footer';
 import VerificationCheck from '@/components/landing/verification-check';
 import PaymentInfoPopup from '@/components/landing/payment-info-popup';
+import Marquee from '@/components/landing/marquee';
 
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <Marquee text="Partner society applications are free. Limited slots for partners, apply fast!" />
       <PaymentInfoPopup />
       <Header />
       <main className="flex-1">
