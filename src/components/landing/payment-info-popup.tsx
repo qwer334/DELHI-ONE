@@ -74,7 +74,7 @@ export default function PaymentInfoPopup() {
                     <p className="font-bold text-primary text-2xl">₹2000 <span className='text-sm text-muted-foreground font-normal'>INR</span></p>
                 </div>
                  <p className="text-xs text-muted-foreground">
-                    Colleges can request partnership on the website to get up to 3 registrations at ₹1500 INR each, plus exciting goodies for all their teams.
+                    Colleges can request partnership on the website to get up to 5 registrations at ₹1500 INR each, plus exciting goodies for all their teams. Partner society applications are free. Limited slots for partners, apply fast!
                  </p>
                  <p className="text-xs text-muted-foreground">
                     You can check your registration/payment status on the website 24 hours after registration.
