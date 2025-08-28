@@ -4,19 +4,20 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { X, Ticket, CreditCard, QrCode, PartyPopper } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 export default function PaymentInfoPopup() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    // Always show the popup on initial load
+    setIsClient(true);
     const timeoutId = setTimeout(() => {
         setIsPopupOpen(true);
-    }, 500); // A small delay to let the page render first
+    }, 500); 
 
     return () => clearTimeout(timeoutId);
   }, []);
@@ -31,6 +32,10 @@ export default function PaymentInfoPopup() {
   const handleOpen = () => {
     setIsPopupOpen(true);
     setIsMinimized(false);
+  }
+
+  if (!isClient) {
+    return null;
   }
 
   if (isMinimized && !isPopupOpen) {
